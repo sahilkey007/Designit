@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing — Designit | Transparent Design Pricing</title>
+    <meta name="description" content="Simple, transparent pricing for world-class design. Choose the plan that fits your needs — from landing pages to full product design systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="intake-form.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <style>
+        /* ===== PRICING PAGE STYLES ===== */
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        /* Price Card Base */
+        .price-card {
+            background: var(--bg-card, #111111);
+            border: 1px solid var(--border-default, #222);
+            border-radius: 28px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .price-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Featured Card (Inverted) */
+        .price-card.featured {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+        }
+        .price-card.featured .price-tier,
+        .price-card.featured .price-amount,
+        .price-card.featured .price-desc,
+        .price-card.featured .price-features li {
+            color: #0A0A0A;
+        }
+        .price-card.featured .price-features li::before {
+            color: #0A0A0A;
+        }
+        .price-card.featured .btn {
+            background: #0A0A0A;
+            color: #FFFFFF;
+            border-color: #0A0A0A;
+        }
+        .price-card.featured .btn:hover {
+            background: #222;
+        }
+
+        /* Badge */
+        .price-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 14px;
+            border-radius: 100px;
+        }
+
+        /* Tier Label */
+        .price-tier {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary, #888);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Price Amount */
+        .price-amount {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-primary, #fff);
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+        .price-amount .currency {
+            font-size: 32px;
+            font-weight: 600;
+            vertical-align: top;
+            position: relative;
+            top: 4px;
+            margin-right: 2px;
+        }
+
+        /* Price Description */
+        .price-desc {
+            font-size: 14px;
+            color: var(--text-tertiary, #888);
+            margin-bottom: 32px;
+        }
+
+        /* Features List */
+        .price-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 32px 0;
+            flex: 1;
+        }
+        .price-features li {
+            font-size: 16px;
+            color: var(--text-secondary, #aaa);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-default, rgba(255,255,255,0.06));
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+        .price-features li::before {
+            content: "\2713";
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary, #fff);
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid currentColor;
+        }
+
+        /* Full-width CTA button inside card */
+        .price-card .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Included Pills Bar */
+        .included-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 48px;
+            padding: 24px 32px;
+            border: 1px solid var(--border-default, #222);
+            border-radius: 100px;
+            background: var(--bg-card, #111111);
+        }
+        .included-bar .included-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary, #fff);
+        }
+        .included-bar .chip {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary, #aaa);
+            background: var(--bg-tertiary, rgba(255,255,255,0.06));
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1px solid var(--border-default, #222);
+        }
+
+        /* Services Full Cards */
+        .svc-full-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 48px;
+            background: var(--bg-card, #111111);
+            border: 1px solid var(--border-default, #222);
+            border-radius: 24px;
+            margin-bottom: 24px;
+            transition: border-color 0.3s ease;
+        }
+        .svc-full-card:hover {
+            border-color: var(--text-tertiary, #444);
+        }
+        .svc-full-card:last-child {
+            margin-bottom: 0;
+        }
+        .svc-full-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary, #fff);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .svc-full-card .svc-desc {
+            font-size: 16px;
+            color: var(--text-tertiary, #888);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .svc-full-card .svc-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .svc-full-card .svc-tags span {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary, #aaa);
+            background: var(--bg-tertiary, rgba(255,255,255,0.06));
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid var(--border-default, #222);
+        }
+        .svc-full-card .svc-img {
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+        .svc-full-card .svc-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 768px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border-default, #222);
+        }
+        .faq-item:first-child {
+            border-top: 1px solid var(--border-default, #222);
+        }
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            color: var(--text-primary, #fff);
+            font-size: 18px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: left;
+            gap: 16px;
+            transition: color 0.2s ease;
+        }
+        .faq-question:hover {
+            color: var(--text-secondary, #ccc);
+        }
+        .faq-icon {
+            font-size: 24px;
+            font-weight: 300;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+        .faq-answer p {
+            font-size: 16px;
+            color: var(--text-tertiary, #888);
+            line-height: 1.7;
+        }
+
+        /* Pre-Footer CTA */
+        .prefooter-cta {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .prefooter-cta h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-primary, #fff);
+            letter-spacing: -2px;
+            margin-bottom: 32px;
+            line-height: 1.15;
+        }
+        .prefooter-checks {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .prefooter-checks span {
+            font-size: 15px;
+            color: var(--text-tertiary, #888);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .prefooter-checks span::before {
+            content: "\2713";
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-primary, #fff);
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--text-tertiary, #444);
+            flex-shrink: 0;
+        }
+        .prefooter-ctas {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .svc-full-card {
+                grid-template-columns: 1fr;
+            }
+            .svc-full-card .svc-img {
+                order: -1;
+            }
+            .included-bar {
+                border-radius: 24px;
+                padding: 20px 24px;
+            }
+            .prefooter-cta h2 {
+                font-size: 36px;
+            }
+        }
+        @media (max-width: 768px) {
+            .price-amount {
+                font-size: 40px;
+            }
+            .price-card {
+                padding: 32px;
+            }
+            .prefooter-checks {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="logo"><img src="logo.svg" alt="Designit" height="28"></a>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="pricing.html" class="active">Pricing</a>
+            <a href="blog/index.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-sm nav-cta">Let's Chat!</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container center">
+                <p class="section-label">PRICING</p>
+                <h1 class="section-title gradient-text">Transparent Pricing.<br>No Surprises.</h1>
+                <p>Every plan includes a dedicated design team, unlimited revisions, and direct communication.</p>
+            </div>
+        </section>
+
+        <!-- Pricing Cards -->
+        <section class="section">
+            <div class="container">
+                <div class="pricing-grid">
+
+                    <!-- Starter Plan -->
+                    <div class="price-card reveal stagger-1">
+                        <span class="price-tier">Starter Plan</span>
+                        <div class="price-amount"><span class="currency">&#8377;</span>50,000</div>
+                        <p class="price-desc">Starting price / per project</p>
+                        <ul class="price-features">
+                            <li>Landing page or single-page design</li>
+                            <li>Desktop + Mobile responsive</li>
+                            <li>High-fidelity Figma file</li>
+                            <li>Style guide + Dev handoff</li>
+                            <li>2 revision rounds</li>
+                            <li>5 business day delivery</li>
+                        </ul>
+                        <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-block">Get Started &rarr;</a>
+                    </div>
+
+                    <!-- Growth Plan (Featured) -->
+                    <div class="price-card featured reveal stagger-2">
+                        <span class="price-badge">Most Popular</span>
+                        <span class="price-tier">Growth Plan</span>
+                        <div class="price-amount"><span class="currency">&#8377;</span>1,25,000</div>
+                        <p class="price-desc">Most popular / per project</p>
+                        <ul class="price-features">
+                            <li>Multi-page website (5&ndash;10 pages)</li>
+                            <li>User flow mapping &amp; wireframes</li>
+                            <li>Interactive Figma prototype</li>
+                            <li>Component library</li>
+                            <li>3 revision rounds</li>
+                            <li>2 week delivery</li>
+                        </ul>
+                        <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-block">Get Started &rarr;</a>
+                    </div>
+
+                    <!-- Custom / Enterprise -->
+                    <div class="price-card reveal stagger-3">
+                        <span class="price-tier">Custom / Enterprise</span>
+                        <div class="price-amount">Custom</div>
+                        <p class="price-desc">Tailored to your scale</p>
+                        <ul class="price-features">
+                            <li>Full product design (15+ screens)</li>
+                            <li>UX audit &amp; competitive analysis</li>
+                            <li>Design system (50+ components)</li>
+                            <li>Weekly progress calls</li>
+                            <li>30-day post-delivery support</li>
+                            <li>4 week delivery</li>
+                        </ul>
+                        <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-block">Contact Us &rarr;</a>
+                    </div>
+
+                </div>
+
+                <!-- Included in all packages -->
+                <div class="included-bar">
+                    <span class="included-label">Included in all packages:</span>
+                    <span class="chip">Hours rollover</span>
+                    <span class="chip">Unlimited requests</span>
+                    <span class="chip">Same-day response time</span>
+                    <span class="chip">1 Active request per team member</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-header center">
+                    <p class="section-label">What We Do</p>
+                    <h2 class="section-title gradient-text-102">Our Comprehensive Approach to<br>Creative Excellence</h2>
+                </div>
+                <div class="services-full">
+
+                    <div class="svc-full-card reveal">
+                        <div>
+                            <h3>Product Strategy &amp; Research</h3>
+                            <p class="svc-desc">We dig deep into your market, users, and business goals to define a product strategy that positions you for growth. Data-driven insights guide every design decision we make.</p>
+                            <div class="svc-tags">
+                                <span>Market Analysis</span>
+                                <span>User Research</span>
+                                <span>Competitive Audit</span>
+                                <span>Product Roadmap</span>
+                                <span>Stakeholder Interviews</span>
+                            </div>
+                            <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-sm">Learn More &rarr;</a>
+                        </div>
+                        <div class="svc-img">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600" alt="Product Strategy & Research" loading="lazy">
+                        </div>
+                    </div>
+
+                    <div class="svc-full-card reveal">
+                        <div>
+                            <h3>UI/UX Product Design</h3>
+                            <p class="svc-desc">From user flows to pixel-perfect screens, we design intuitive interfaces that drive engagement and conversion. Every interaction is crafted for clarity and delight.</p>
+                            <div class="svc-tags">
+                                <span>User Interface Design</span>
+                                <span>User Experience Design</span>
+                                <span>Mobile App Design</span>
+                                <span>SaaS Design</span>
+                                <span>Dev Handoff</span>
+                            </div>
+                            <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-sm">Learn More &rarr;</a>
+                        </div>
+                        <div class="svc-img">
+                            <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&q=80&w=600" alt="UI/UX Product Design" loading="lazy">
+                        </div>
+                    </div>
+
+                    <div class="svc-full-card reveal">
+                        <div>
+                            <h3>Design System Development</h3>
+                            <p class="svc-desc">Build once, scale forever. We create comprehensive design systems and component libraries that ensure consistency across every touchpoint and accelerate development velocity.</p>
+                            <div class="svc-tags">
+                                <span>Design Tokens</span>
+                                <span>Component Library</span>
+                                <span>Brand Guidelines</span>
+                                <span>Visual Identity</span>
+                                <span>Documentation</span>
+                            </div>
+                            <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-sm">Learn More &rarr;</a>
+                        </div>
+                        <div class="svc-img">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=600" alt="Design System Development" loading="lazy">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Ticker -->
+        <section class="trusted-section section">
+            <div class="container center">
+                <p class="section-label">Trusted by Industry Leaders</p>
+            </div>
+            <div class="logo-ticker">
+                <div class="logo-ticker-track">
+                    <span>Omniyat</span><span>LIV</span><span>Adda 247</span><span>Tata Elxsi</span><span>Kelp Global</span><span>Betacrew</span><span>R-Centric</span><span>Driveit</span>
+                    <span>Omniyat</span><span>LIV</span><span>Adda 247</span><span>Tata Elxsi</span><span>Kelp Global</span><span>Betacrew</span><span>R-Centric</span><span>Driveit</span>
+                    <span>Omniyat</span><span>LIV</span><span>Adda 247</span><span>Tata Elxsi</span><span>Kelp Global</span><span>Betacrew</span><span>R-Centric</span><span>Driveit</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <div class="container">
+                <div class="section-header center">
+                    <p class="section-label">FAQ</p>
+                    <h2 class="section-title gradient-text-106">Frequently Asked<br>Questions</h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What's included in each plan?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer"><p>Every plan includes high-fidelity Figma designs, a style guide, developer-ready handoff assets, and responsive layouts for desktop and mobile. Starter covers single-page designs with 2 revision rounds. Growth covers multi-page websites (5-10 pages) with wireframes, interactive prototypes, and a component library. Custom includes full product design with UX audits, design systems, and ongoing support.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I upgrade my plan mid-project?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer"><p>Yes. You only pay the difference between plans, and we adjust scope and timeline on the spot. No delays, no re-onboarding. Your existing work carries forward seamlessly into the upgraded scope.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Do you offer monthly retainers?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer"><p>Absolutely. For teams that need ongoing design support, we offer monthly retainer packages with dedicated design hours, priority scheduling, and a fixed monthly fee. Contact us for a custom retainer proposal tailored to your needs.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What payment methods do you accept?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer"><p>We accept bank transfers, UPI, credit/debit cards, and international wire transfers. For ongoing engagements, we can set up recurring invoicing for your convenience. All payments are milestone-based so you only pay as work progresses.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is there a money-back guarantee?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer"><p>Yes. We offer a milestone-based satisfaction guarantee. If you are not happy with the first design milestone, we will either rework it at no extra cost or issue a partial refund for uncompleted work. Your investment is protected.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How do revision rounds work?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer"><p>Each revision round is a structured feedback cycle. After we deliver a milestone, you review it and provide consolidated feedback. We then implement all changes in one focused sprint. Starter includes 2 rounds, Growth includes 3 rounds, and Custom plans include unlimited revisions within the project timeline. We use Figma for real-time collaboration so feedback is fast and precise.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-Footer CTA -->
+        <section class="prefooter-cta">
+            <div class="container center">
+                <h2 class="gradient-text">Have a Project?<br>Let's Talk!</h2>
+                <div class="prefooter-checks">
+                    <span>NDA? Absolutely &mdash; just ask.</span>
+                    <span>We'll respond in 24 hours</span>
+                    <span>Work with senior UX experts</span>
+                </div>
+                <div class="prefooter-ctas">
+                    <a href="#" onclick="openIntakeForm(); return false;" class="btn btn-primary btn-lg">Start Your Project</a>
+                    <a href="https://calendly.com/sahilnsharma77/new-meeting" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Book a Free Call</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html"><img src="logo.svg" alt="Designit" height="28"></a>
+                    <p>End-to-end product design partner. We design high-conversion digital experiences that drive growth, strengthen retention, and deliver measurable ROI.</p>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Services</h4>
+                    <div class="footer-links">
+                        <a href="index.html#services">UI/UX Design</a>
+                        <a href="index.html#services">Design Systems</a>
+                        <a href="index.html#services">SaaS Strategy</a>
+                        <a href="index.html#services">UX Research</a>
+                        <a href="index.html#services">Prototyping</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="about.html">About</a>
+                        <a href="projects.html">Projects</a>
+                        <a href="pricing.html">Pricing</a>
+                        <a href="blog/index.html">Blog</a>
+                        <a href="careers.html">Careers</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Contact</h4>
+                    <div class="footer-links">
+                        <a href="mailto:contact@designit.co.in">contact@designit.co.in</a>
+                        <a href="tel:+918564948954">+91 8564948954</a>
+                        <a>Noida Sector 45, UP, India</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2024 Designit. All rights reserved.</span>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="#" aria-label="Dribbble"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.81zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.29zm10.335 3.483c-.218.29-1.91 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z"/></svg></a>
+                    <a href="#" aria-label="Behance"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1-1.16 1.35-.48.348-1.05.6-1.67.767-.62.16-1.26.25-1.92.25H0V4.51h6.938v-.007zM6.545 10.16c.58 0 1.06-.15 1.425-.47.37-.32.55-.79.55-1.42 0-.35-.06-.64-.19-.87-.13-.23-.3-.42-.52-.55a2.07 2.07 0 00-.73-.26 3.68 3.68 0 00-.86-.1H3.2v3.68h3.345v-.01zm.25 5.98c.32 0 .63-.03.92-.1.29-.07.55-.18.77-.35.22-.16.39-.38.52-.67.12-.29.18-.65.18-1.1 0-.87-.24-1.49-.73-1.87-.49-.38-1.14-.56-1.95-.56H3.2v4.66h3.595v-.01zM15.4 14.41c.39.49.96.74 1.7.74.53 0 .99-.13 1.36-.4.38-.27.62-.55.72-.84h2.37c-.38 1.2-.97 2.06-1.76 2.58-.78.53-1.74.79-2.86.79-.79 0-1.51-.14-2.14-.4-.64-.27-1.18-.65-1.62-1.13-.44-.49-.78-1.07-1.01-1.75-.24-.68-.35-1.42-.35-2.22 0-.78.12-1.5.37-2.18.24-.67.59-1.25 1.04-1.73.45-.48.99-.86 1.62-1.13.63-.28 1.33-.42 2.1-.42.84 0 1.58.16 2.21.49.63.33 1.14.78 1.54 1.36.4.58.7 1.25.88 2.02.19.77.25 1.59.2 2.45H14.98c.03.87.28 1.58.67 2.07h-.25zm2.96-5.1c-.32-.39-.82-.59-1.5-.59-.44 0-.81.08-1.1.24-.3.16-.53.36-.7.6-.17.24-.29.5-.35.76-.06.27-.1.52-.12.77h4.98c-.09-.72-.35-1.38-.68-1.77l-.53-.01zM15.73 3.56h5.04v1.42h-5.04V3.56z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-wordmark">DESIGNIT</div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="intake-form.js"></script>
+
+</body>
+</html>
